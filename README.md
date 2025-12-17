@@ -79,7 +79,7 @@ El dataset original incluye intencionalmente:
 
 ---
 
-## � FASE 1: Procesamiento con Pandas (01_pandas.ipynb)
+## 🐼 FASE 1: Procesamiento con Pandas (01_pandas.ipynb)
 
 ### 🎯 Objetivos de la Fase Pandas
 
@@ -690,20 +690,6 @@ Es el proceso de limpiar, normalizar, enriquecer y estructurar los datos extraí
 7. **Escalado:** Min-Max normalizado a [0,1]
 8. **Dimensionalización:** Construcción de modelo estrella (4 dims + 1 fact)
 9. **Joins:** Unión de dimensiones con tabla de hechos
-
-**Comparación de Sintaxis: Pandas vs PySpark**
-
-| Operación | Pandas | PySpark |
-|-----------|--------|---------|
-| **Filtrado** | `df[df['edad'] > 25]` | `df.filter(col('edad') > 25)` |
-| **Selección** | `df[['nombre', 'edad']]` | `df.select('nombre', 'edad')` |
-| **Creación columna** | `df['nueva'] = df['a'] + df['b']` | `df.withColumn('nueva', col('a') + col('b'))` |
-| **Renombrar** | `df.rename(columns={'old': 'new'})` | `df.withColumnRenamed('old', 'new')` |
-| **Agregación** | `df.groupby('liga').agg({'overall': 'mean'})` | `df.groupBy('liga').agg(avg('overall'))` |
-| **Join** | `pd.merge(df1, df2, on='key')` | `df1.join(df2, on='key')` |
-| **Ordenar** | `df.sort_values('overall', ascending=False)` | `df.orderBy(col('overall').desc())` |
-| **Fill NA** | `df.fillna(0)` | `df.fillna(0)` |
-| **Drop NA** | `df.dropna()` | `df.dropna()` |
 
 ### 💾 CARGA (Load)
 
