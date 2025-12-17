@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" modified="2025-12-17T12:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" type="device">
+  <diagram name="Flujo ETL" id="flujo-etl">
+    <mxGraphModel dx="1434" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Dataset Original -->
+        <mxCell id="dataset" value="futbol_players.csv&#xa;(Dataset Sucio)&#xa;10,500 registros" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="40" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Flecha bifurcación -->
+        <mxCell id="arrow1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="dataset" target="pandas_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="dataset" target="pyspark_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- FLUJO PANDAS -->
+        <mxCell id="pandas_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="120" y="180" width="280" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pandas_title" value="FLUJO 1: PANDAS&#xa;(01_pandas.ipynb)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="160" y="190" width="200" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Extracción Pandas -->
+        <mxCell id="pandas_extract" value="📥 EXTRACCIÓN&#xa;pd.read_csv()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="240" width="220" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Transformación Pandas -->
+        <mxCell id="pandas_transform" value="🔄 TRANSFORMACIÓN&#xa;• 8 técnicas limpieza&#xa;• 7 columnas derivadas&#xa;• Modelo dimensional" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="150" y="310" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Carga Pandas -->
+        <mxCell id="pandas_load" value="💾 CARGA&#xa;SQLAlchemy + to_sql()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="410" width="220" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Flechas internas Pandas -->
+        <mxCell id="p_arrow1" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" edge="1" parent="1" source="pandas_extract" target="pandas_transform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p_arrow2" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" edge="1" parent="1" source="pandas_transform" target="pandas_load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- FLUJO PYSPARK -->
+        <mxCell id="pyspark_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="770" y="180" width="280" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pyspark_title" value="FLUJO 2: PYSPARK&#xa;(02_pyspark.ipynb)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="810" y="190" width="200" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Extracción PySpark -->
+        <mxCell id="pyspark_extract" value="📥 EXTRACCIÓN&#xa;spark.read.csv()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="240" width="220" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Transformación PySpark -->
+        <mxCell id="pyspark_transform" value="🔄 TRANSFORMACIÓN&#xa;• 8 técnicas limpieza&#xa;• 7 columnas derivadas&#xa;• Window Functions&#xa;• Modelo dimensional" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="310" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Carga PySpark -->
+        <mxCell id="pyspark_load" value="💾 CARGA&#xa;toPandas() + to_sql()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="410" width="220" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Flechas internas PySpark -->
+        <mxCell id="s_arrow1" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" edge="1" parent="1" source="pyspark_extract" target="pyspark_transform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_arrow2" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" edge="1" parent="1" source="pyspark_transform" target="pyspark_load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Flecha a SQLite Pandas -->
+        <mxCell id="arrow_sqlite_pandas" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="pandas_load" target="sqlite_pandas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Flecha a SQLite PySpark -->
+        <mxCell id="arrow_sqlite_pyspark" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="pyspark_load" target="sqlite_pyspark">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- SQLite Pandas -->
+        <mxCell id="sqlite_pandas" value="warehouse_pandas.db&#xa;(SQLite)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="160" y="540" width="200" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- SQLite PySpark -->
+        <mxCell id="sqlite_pyspark" value="warehouse_pyspark.db&#xa;(SQLite)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="810" y="540" width="200" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Tablas Pandas -->
+        <mxCell id="tablas_pandas" value="• dim_nacionalidad&#xa;• dim_club&#xa;• dim_posicion&#xa;• dim_jugador&#xa;• fact_estadisticas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="160" y="620" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Tablas PySpark -->
+        <mxCell id="tablas_pyspark" value="• dim_nacionalidad&#xa;• dim_club&#xa;• dim_posicion&#xa;• dim_jugador&#xa;• fact_estadisticas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="810" y="620" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Título -->
+        <mxCell id="titulo" value="DIAGRAMA DE FLUJO ETL - Proyecto RA1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=18;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="400" y="5" width="370" height="30" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
