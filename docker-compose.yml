@@ -1,0 +1,21 @@
+# DOCKER COMPOSE - Proyecto RA1
+# Análisis de Jugadores de Fútbol con Pandas y PySpark
+# Autor: Albert Garrido
+# Fecha: Diciembre 2025
+
+version: '3.8'
+
+services:
+  # Servicio principal: Jupyter con PySpark
+  jupyter:
+    image: jupyter/pyspark-notebook:python-3.11
+    container_name: proyecto_ra1_jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work/notebooks
+      - ./data:/home/jovyan/work/data
+      - ./warehouse:/home/jovyan/work/warehouse
+    environment:
+      - JUPYTER_ENABLE_LAB=no
+    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''

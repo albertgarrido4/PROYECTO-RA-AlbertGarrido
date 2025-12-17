@@ -1,0 +1,14 @@
+# Carpeta de documentación
+docs/
+
+# Archivos de configuración/documentación
+README.md
+requirements.txt
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
