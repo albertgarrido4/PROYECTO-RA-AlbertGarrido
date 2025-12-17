@@ -761,88 +761,13 @@ conn.close()
 
 ---
 
-## �️ Diagrama del Flujo ETL
+## Diagramas del proyecto
 
-```
-                        ┌──────────────────────┐
-                        │  futbol_players.csv  │
-                        │   (Dataset Sucio)    │
-                        │   10,500 registros   │
-                        └──────────┬───────────┘
-                                   │
-                 ┌─────────────────┴─────────────────┐
-                 │                                   │
-                 ▼                                   ▼
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│      FLUJO 1: PANDAS        │     │     FLUJO 2: PYSPARK        │
-│      (01_pandas.ipynb)      │     │     (02_pyspark.ipynb)      │
-├─────────────────────────────┤     ├─────────────────────────────┤
-│  📥 EXTRACCIÓN              │     │  📥 EXTRACCIÓN              │
-│  • pd.read_csv()            │     │  • spark.read.csv()         │
-│                             │     │                             │
-│  🔄 TRANSFORMACIÓN          │     │  🔄 TRANSFORMACIÓN          │
-│  • 8 técnicas limpieza      │     │  • Limpieza con Spark       │
-│  • 7 columnas derivadas     │     │  • 7 columnas derivadas     │
-│  • Modelo dimensional       │     │  • Window Functions         │
-│                             │     │  • Modelo dimensional       │
-│  💾 CARGA                   │     │  💾 CARGA                   │
-│  • SQLAlchemy + to_sql()    │     │  • toPandas() + to_sql()    │
-└──────────────┬──────────────┘     └──────────────┬──────────────┘
-               │                                   │
-               ▼                                   ▼
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│   warehouse_pandas.db       │     │   warehouse_pyspark.db      │
-│   (SQLite)                  │     │   (SQLite)                  │
-├─────────────────────────────┤     ├─────────────────────────────┤
-│  • dim_nacionalidad         │     │  • dim_nacionalidad         │
-│  • dim_club                 │     │  • dim_club                 │
-│  • dim_posicion             │     │  • dim_posicion             │
-│  • dim_jugador              │     │  • dim_jugador              │
-│  • fact_estadisticas        │     │  • fact_estadisticas        │
-└─────────────────────────────┘     └─────────────────────────────┘
-```
+### Flujo ETL
+![Diagrama flujo ETL](docs/diagrama_flujo_etl.drawio.png)
 
----
-
-## �📐 Modelo Dimensional (Esquema en Estrella)
-
-```
-                    ┌──────────────────┐
-                    │ dim_nacionalidad │
-                    │──────────────────│
-                    │ id_nacionalidad  │
-                    │ nombre_pais      │
-                    └────────┬─────────┘
-                             │
-       ┌─────────────────────┼─────────────────────┐
-       │                     │                     │
-┌──────┴───────┐    ┌────────┴────────┐    ┌──────┴───────┐
-│  dim_club    │    │ fact_estadisticas│    │ dim_posicion │
-│──────────────│    │─────────────────│    │──────────────│
-│ id_club      │◄───┤ id_fact          │───►│ id_posicion  │
-│ nombre_club  │    │ id_jugador       │    │ codigo_pos   │
-│ nombre_liga  │    │ id_nacionalidad  │    │ tipo_jugador │
-└──────────────┘    │ id_club          │    └──────────────┘
-                    │ id_posicion      │
-                    │ overall          │
-                    │ potencial        │
-                    │ valor_mercado    │
-                    │ goles            │
-                    │ asistencias      │
-                    │ ...              │
-                    └────────┬─────────┘
-                             │
-                    ┌────────┴─────────┐
-                    │   dim_jugador    │
-                    │──────────────────│
-                    │ id_jugador       │
-                    │ nombre           │
-                    │ edad             │
-                    │ categoria_edad   │
-                    │ altura           │
-                    │ peso             │
-                    └──────────────────┘
-```
+### Modelo Dimensional
+![Modelo dimensional](docs/diagrama_modelo_dimensional.drawio.png)
 
 ---
 
